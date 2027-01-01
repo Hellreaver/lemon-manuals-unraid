@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exhaust leak and P0421 check: 2006 Mitsubishi Galant 3.8L V6 (6G75)</title>
+<style>
+  :root { --fg:#1b1b1b; --muted:#5a5a5a; --line:#d9d9d9; --bg:#fff; --warn:#fff4e5; --warnline:#e0a040; --accent:#0b5cad; --ok:#eaf6ea; --okline:#3c9a3c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8e8e8; --muted:#a8a8a8; --line:#3a3a3a; --bg:#141414; --warn:#2e2414; --warnline:#b07a20; --accent:#6fb0ff; --ok:#15261a; --okline:#3c9a3c; }
+    figure img { background:#fff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:16px 16px 48px; }
+  h1 { font-size:1.45rem; line-height:1.25; margin:8px 0 4px; }
+  h2 { font-size:1.15rem; margin:28px 0 8px; padding-top:12px; border-top:1px solid var(--line); }
+  .sub { color:var(--muted); margin:0 0 16px; }
+  .cautions { background:var(--warn); border-left:4px solid var(--warnline); padding:10px 14px; border-radius:6px; }
+  .cautions p { margin:0 0 6px; font-weight:600; }
+  .cautions ul { margin:0; padding-left:20px; }
+  .cautions li { margin:4px 0; }
+  .result { background:var(--ok); border-left:4px solid var(--okline); padding:10px 14px; border-radius:6px; margin:10px 0; }
+  .result p { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { width:42%; font-weight:600; }
+  ol.steps { padding-left:0; list-style:none; counter-reset:step var(--start, 0); margin:0; }
+  ol.steps > li { counter-increment:step; position:relative; padding:10px 0 10px 44px; border-bottom:1px solid var(--line); }
+  ol.steps > li::before { content:counter(step); position:absolute; left:0; top:10px; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:0.95rem; }
+  ol.steps ul { margin:6px 0 0; padding-left:20px; }
+  figure { margin:10px 0 0; }
+  figure img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:4px; display:block; }
+  figcaption { color:var(--muted); font-size:0.85rem; margin-top:4px; }
+  .sources { font-size:0.8rem; color:var(--muted); word-break:break-word; }
+  .sources li { margin:3px 0; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>Exhaust leak and P0421 check: 2006 Mitsubishi Galant 3.8L V6 (6G75)</h1>
+<p class="sub">Every number and figure on this page comes from the Lemon Manuals pages for this engine, listed under Sources at the bottom. The order of the checks is ours: cheapest and easiest first, converter last.</p>
+
+<div class="cautions">
+  <p>Before you start</p>
+  <ul>
+    <li><b>P0421</b> is "Warm Up Catalyst Efficiency Below Threshold (bank 1)". The manual defines <b>bank 1 as the right bank</b>, the row of cylinders against the firewall.</li>
+    <li>Mitsubishi's own P0421 chart has one step: replace the right bank converter. Its troubleshooting hints list four causes: the right bank converter, a failed right bank oxygen sensor, an <b>exhaust leak</b>, and the PCM. This guide checks the leak and the sensors before you buy a converter.</li>
+    <li>The manual says drive tests need two people: one drives, one watches the meter or scan tool. The leak check also needs a helper to rev the engine.</li>
+    <li>The oxygen sensor tests run with coolant at 80&nbsp;°C (176&nbsp;°F) or hotter, so the manifolds and pipes will be hot.</li>
+    <li>Never put more than 8 V on an oxygen sensor heater. The manual warns it breaks the heater.</li>
+  </ul>
+</div>
+
+<h2>Specs</h2>
+<table>
+  <tr><th>Front no.1 pipe to right bank manifold nut</th><td><b>49 ± 9 N·m (37 ± 6 ft-lb)</b></td></tr>
+  <tr><th>Front no.1 pipe to left bank manifold bolt</th><td>49 ± 9 N·m (37 ± 6 ft-lb)</td></tr>
+  <tr><th>Front no.1 pipe to front no.2 pipe bolt</th><td>49 ± 4 N·m (37 ± 3 ft-lb)</td></tr>
+  <tr><th>Front no.1 exhaust pipe bolt</th><td>35 ± 4 N·m (26 ± 3 ft-lb)</td></tr>
+  <tr><th>Center exhaust pipe nut</th><td>49 ± 9 N·m (37 ± 6 ft-lb)</td></tr>
+  <tr><th>Main muffler bolt</th><td>49 ± 4 N·m (37 ± 3 ft-lb)</td></tr>
+  <tr><th>Hanger bolt</th><td>12 ± 2 N·m (107 ± 17 in-lb)</td></tr>
+  <tr><th>Crossmember stay bolt</th><td>45 ± 5 N·m (34 ± 3 ft-lb)</td></tr>
+  <tr><th>Front floor backbone brace bolt</th><td>22 ± 4 N·m (16 ± 3 ft-lb)</td></tr>
+  <tr><th>Exhaust manifold nut (both banks)</th><td>44 ± 5 N·m (33 ± 3 ft-lb)</td></tr>
+  <tr><th>Manifold heat protector bolt</th><td>14 ± 1 N·m (120 ± 13 in-lb)</td></tr>
+  <tr><th>Heated oxygen sensor</th><td>44 ± 5 N·m (33 ± 3 ft-lb); right bank sensors use wrench MD998770</td></tr>
+  <tr><th>Manifold-to-head surface flatness</th><td>Standard 0.15 mm (0.006 in) or less; limit 0.20 mm (0.008 in)</td></tr>
+  <tr><th>O2 heater resistance, front sensor</th><td><b>4.5 to 8.0 Ω</b> at 20&nbsp;°C (68&nbsp;°F), terminals 1 and 3</td></tr>
+  <tr><th>O2 heater resistance, rear sensor</th><td><b>11 to 18 Ω</b> at 20&nbsp;°C (68&nbsp;°F), terminals 1 and 3</td></tr>
+  <tr><th>O2 output voltage, rich</th><td>0.6 to 1.0 V, terminals 2 and 4</td></tr>
+  <tr><th>Right bank front O2 switching</th><td>0 to 0.4 V and 0.6 to 1.0 V, <b>13 times or more in 10 seconds</b> at 2,500 r/min</td></tr>
+  <tr><th>Right bank rear O2, backprobed at connector B-08</th><td>1.0 to 1.5 V, terminal 4 to ground, wide open throttle in "L" at 3,500 r/min or more</td></tr>
+  <tr><th>Right bank manifold with converter</th><td>Mitsubishi 1555A087 (left bank is 1555A086)</td></tr>
+</table>
+
+<h2>How the PCM sets P0421</h2>
+<p>The right bank has two oxygen sensors: a front one ahead of the manifold converter and a rear one after it. A working converter smooths out the exhaust, so the rear sensor switches rich/lean far less often than the front one. The PCM counts both. It sets P0421 when, over seven 12-second checks, the rear sensor switches <b>0.7 times as often as the front or more</b>. It only runs that check below 3,000 r/min, with airflow between 9 and 31 g/sec, in closed loop, at 1 mph or more, and with short-term fuel trim between -30 and +25 percent.</p>
+
+<h2>Find the exhaust leak</h2>
+<p>This is Mitsubishi's Inspection Procedure 1, "Exhaust Leakage". Use the figures to find every joint.</p>
+<figure><img src="img/exhaust-system-3.8.jpg" alt="Exploded view of the 3.8L exhaust from the front no.1 pipe back to the main muffler, with heat protectors, gaskets, seal rings and torque values" width="1466" height="965"><figcaption>3.8L exhaust, front pipes to muffler. Part names are in the legend below.</figcaption></figure>
+<figure><img src="img/exhaust-system-legend.jpg" alt="Legend: 1 main muffler, 2 seal ring, 3 hanger, 4 crossmember stay, 5 front floor backbone brace, 6 center exhaust pipe, 7 gasket, 8 hanger, 10 front no.1 exhaust pipe, 11 gasket, 12 gasket for 3.8L, 13 seal ring, 14 front no.2 exhaust pipe, 15 hanger, 17 and 18 under floor heat protectors" width="1606" height="1037"><figcaption>Legend. Item 9 and item 16 are 2.4L only.</figcaption></figure>
+<ol class="steps" style="--start:0">
+  <li>Start the engine. Have a helper stay in the driver's seat. Raise the car (the manual uses a hoist). If you use jack stands, set the parking brake and chock the rear wheels.</li>
+  <li>Have the helper rev the engine while you look and listen for leaks at each joint, front to back:
+    <ul>
+      <li><b>Right bank</b> (firewall side): manifold to cylinder head (gasket 13 in the right bank figure below), and manifold outlet to the front no.1 pipe (nut, 49 ± 9 N·m).</li>
+      <li><b>Left bank</b> (radiator side): manifold to head (gasket 9), and manifold outlet to the front pipe (gasket 6, bolts 49 ± 9 N·m).</li>
+      <li>Front no.1 pipe to front no.2 pipe (gasket 12 and seal ring 13, bolt 49 ± 4 N·m).</li>
+      <li>Front no.2 pipe to the center pipe (gasket 7, nut 49 ± 9 N·m).</li>
+      <li>Center pipe to the main muffler (seal ring 2, bolt 49 ± 4 N·m).</li>
+    </ul>
+  </li>
+  <li>Found a leak? Check that joint's <b>gasket</b> or seal ring for cracks or damage. If it's damaged, replace it, then repeat step 2.</li>
+  <li>If the gasket is fine, check the joint for <b>loose nuts or bolts</b>. Tighten to the specs table, then repeat step 2.</li>
+  <li>The manual's removal steps for the right bank start by taking off the under cover, the center and front under floor heat protectors and the steering gear protector. You may need some of those off to see the right bank joints clearly.
+    <figure><img src="img/right-bank-manifold.png" alt="Right bank exhaust manifold exploded view: under floor heat protectors, manifold stay right B, right bank front and rear heated oxygen sensors and connectors, EGR pipe, upper and lower heat protectors, manifold 12 and manifold gasket 13, with torque values" width="1504" height="1870"><figcaption>Right bank (bank 1, firewall side). Sensor 6 is the front oxygen sensor, sensor 7 the rear. Item 12 is the manifold with the converter.</figcaption></figure>
+    <figure><img src="img/left-bank-manifold.png" alt="Left bank exhaust manifold exploded view: front and rear heated oxygen sensors, heat protector, front exhaust pipe connecting bolts, front exhaust pipe gasket 6, manifold stays, manifold 8 and manifold gasket 9" width="1504" height="1684"><figcaption>Left bank (bank 2, radiator side)</figcaption></figure>
+  </li>
+</ol>
+
+<h2>Check the manifolds and heat shields</h2>
+<ol class="steps" style="--start:5">
+  <li>Look over both manifolds for <b>damage or cracks</b>. The manual says to replace a manifold with either.</li>
+  <li>If a manifold ever comes off, check its cylinder head surface with a straight edge and feeler gauge: 0.15 mm (0.006 in) or less is standard, <b>0.20 mm (0.008 in) is the limit</b>.</li>
+  <li>If you hear rattling instead of a leak, run Mitsubishi's Inspection Procedure 2, "Abnormal Noise": tap the muffler lightly for loose baffles, check the hangers for cracks, check the pipes and muffler for contact with the body, and check the heat protectors for looseness or damage. Tighten heat protector bolts on the manifolds to 14 ± 1 N·m and hanger bolts to 12 ± 2 N·m.</li>
+</ol>
+
+<h2>Test the right bank oxygen sensors</h2>
+<p>Both right bank sensor connectors sit next to the throttle body: the front sensor is connector <b>B-09</b> and the rear is <b>B-08</b>.</p>
+<figure><img src="img/right-bank-o2-locations.png" alt="View P, 3.8L engine: right bank heated oxygen sensor front and rear connectors beside the throttle body, and the two sensors on the right bank manifold" width="1504" height="378"><figcaption>Right bank sensor connectors (left) and sensors (right)</figcaption></figure>
+<ol class="steps" style="--start:8">
+  <li><b>Heater resistance, engine cold.</b> Unplug each sensor's connector and measure across terminals 1 and 3 on the sensor side. The manual's test harnesses are MD998464 (front) and MB991316 (rear).
+    <ul>
+      <li>Front sensor: <b>4.5 to 8.0 Ω</b> at 20&nbsp;°C (68&nbsp;°F).</li>
+      <li>Rear sensor: <b>11 to 18 Ω</b> at 20&nbsp;°C (68&nbsp;°F).</li>
+    </ul>
+    Open circuit means replace the sensor.
+    <figure><img src="img/o2-heater-resistance.png" alt="Ohmmeter on the red and blue clips of test harness MD998464 at the oxygen sensor connector" width="576" height="380"><figcaption>Heater check: red clip is terminal 1, blue clip is terminal 3</figcaption></figure>
+  </li>
+  <li><b>Front sensor output.</b> Plug the test harness onto the sensor side of B-09. Warm the engine until coolant is 80&nbsp;°C (176&nbsp;°F) or hotter, then run it at 4,500 r/min for 5 minutes or more. Put a digital voltmeter across terminals 2 (black clip) and 4 (white clip) and hold 2,500 r/min. The voltage should swing between 0 to 0.4 V and 0.6 to 1.0 V <b>13 times or more within 10 seconds</b>. Fewer swings means a worn sensor.
+    <figure><img src="img/o2-output-voltage.png" alt="Voltmeter on the black and white clips of test harness MD998464 at the oxygen sensor component side connector" width="576" height="382"><figcaption>Output check: black clip is terminal 2, white clip is terminal 4</figcaption></figure>
+  </li>
+  <li>If the front sensor reads low, the manual says it may not be hot enough (about 400&nbsp;°C). Power its heater from an 8 V supply, positive to terminal 1 and negative to terminal 3, and check again.</li>
+  <li><b>Rear sensor output.</b> With the harness on B-08, warm the engine to 80&nbsp;°C (176&nbsp;°F) coolant, drive at 50 km/h (31 mph) or more for 10 minutes, then with the shifter in <b>"L"</b>, go to wide open throttle at 3,500 r/min or more. Terminals 2 and 4 should read <b>0.6 to 1.0 V</b>. Outside that range means replace the sensor.</li>
+  <li>No test harness? The manual's P0137 chart backprobes the rear connector B-08 with it plugged in: terminal 4 to ground, same "L" range, wide open throttle, 3,500 r/min or more, should read <b>1.0 to 1.5 V</b>. It reads higher than step 12 because the PCM puts a 0.5 V offset on terminal 2.</li>
+  <li>With a scan tool that graphs live data, you can watch the same thing the PCM watches: bank 1 sensor 1 should switch far more often than bank 1 sensor 2. The manual gives no generic scan tool procedure, so use its numbers above: 13 or more front swings in 10 seconds, and P0421 sets when the rear reaches 0.7 times the front's rate. If your scan tool updates slower than the sensor switches, use the voltmeter.</li>
+</ol>
+
+<h2>Clear the code and run the drive cycle</h2>
+<ol class="steps" style="--start:14">
+  <li>After any repair, clear the codes with a scan tool. The manual gives no way to clear them without one.</li>
+  <li>Drive the manual's <b>OBD-II Drive Cycle Pattern 4</b>, the pattern the P0421 chart calls for:
+    <ul>
+      <li>Coolant above 30&nbsp;°C (86&nbsp;°F), shifter in "D", all accessories off.</li>
+      <li>Drive 5 minutes below 3,000 r/min with airflow between 15 and 29 g/sec, accelerator never fully closed, no quick pedal movements.</li>
+      <li>Lift off the accelerator for 5 seconds.</li>
+      <li>Drive 2 more minutes under the same conditions.</li>
+      <li>Stop somewhere safe, turn the key to LOCK (OFF), then restart and do it all once more.</li>
+    </ul>
+    <figure><img src="img/drive-cycle-pattern-4.png" alt="Drive cycle pattern 4 chart and table: 5 minutes under 3000 rpm at 15 to 29 g per second airflow, release 5 seconds, 2 more minutes, key off, repeat" width="1504" height="1552"><figcaption>Pattern 4. The readiness code shows Complete after the first drive if the system is normal; a second drive is needed if a fault showed on the first.</figcaption></figure>
+  </li>
+  <li>Read the codes. The manual says the check engine light goes out on its own after the PCM runs the monitor on three separate trips and finds no fault.</li>
+</ol>
+
+<h2>What the results mean</h2>
+<div class="result">
+  <p><b>Leak found and fixed, P0421 stays gone after Pattern 4:</b> the leak was the cause. No converter needed.</p>
+  <p><b>A right bank oxygen sensor failed its test:</b> replace that sensor (44 ± 5 N·m), clear the code, and run Pattern 4 again.</p>
+  <p><b>No leak, both sensors pass, P0421 comes back:</b> the right bank manifold converter is the likely part, Mitsubishi 1555A087. Mitsubishi bulletin TSB-10-15-001 (March 2010) investigated this part on 2006 Galant 3.8L cars at 50,000 to 100,000 miles, with P0421 and/or P0431 stored.</p>
+  <p><b>New converter and P0421 still returns:</b> the manual's next step is the PCM.</p>
+</div>
+
+<h2>Sources</h2>
+<p class="sources">Lemon Manuals, 2006 Mitsubishi Galant V6-3.8L (6G75):</p>
+<ul class="sources">
+  <li>Repair and Diagnosis / All Diagnostic Trouble Codes (DTC) / Testing and Inspection / P Code Charts / P0421</li>
+  <li>Repair and Diagnosis / All Diagnostic Trouble Codes (DTC) / Testing and Inspection / P Code Charts / P0133</li>
+  <li>Repair and Diagnosis / All Diagnostic Trouble Codes (DTC) / Testing and Inspection / P Code Charts / P0137</li>
+  <li>Repair and Diagnosis / Engine, Cooling and Exhaust / Exhaust System / Testing and Inspection / Symptom Chart, Inspection Procedure 1 (Exhaust Leakage), Inspection Procedure 2 (Abnormal Noise)</li>
+  <li>Repair and Diagnosis / Engine, Cooling and Exhaust / Exhaust System / Service and Repair / Removal and Replacement (reflects TSB 11-15-002)</li>
+  <li>Repair and Diagnosis / Engine, Cooling and Exhaust / Exhaust System / Specifications</li>
+  <li>Repair and Diagnosis / Engine, Cooling and Exhaust / Exhaust System / Exhaust Manifold / Service and Repair</li>
+  <li>Repair and Diagnosis / Engine, Cooling and Exhaust / Exhaust System / Exhaust Manifold / Specifications</li>
+  <li>Repair and Diagnosis / Engine, Cooling and Exhaust / Exhaust System / Technical Service Bulletins / Cat. Converter Replacement Guidelines (TSB-10-15-001)</li>
+  <li>Repair and Diagnosis / Powertrain Management / Computers and Control Systems / Oxygen Sensor / Testing and Inspection</li>
+  <li>Repair and Diagnosis / Powertrain Management / Computers and Control Systems / Oxygen Sensor / Specifications</li>
+  <li>Repair and Diagnosis / Powertrain Management / Computers and Control Systems / Oxygen Sensor / Locations / Component Locations</li>
+  <li>Repair and Diagnosis / Powertrain Management / Computers and Control Systems / Testing and Inspection / Monitors, Trips, Drive Cycles and Readiness Codes / OBD-II Drive Cycle Pattern Lists</li>
+  <li>Repair and Diagnosis / Powertrain Management / Computers and Control Systems / Testing and Inspection / Description of On-Board Diagnostics / Malfunction Indicator Lamp</li>
+  <li>Repair and Diagnosis / Powertrain Management / Computers and Control Systems / Testing and Inspection / Reading and Clearing Diagnostic Trouble Codes</li>
+</ul>
+</main>
+</body>
+</html>
